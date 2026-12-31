@@ -6940,10 +6940,6 @@ def test_install_sh_keeps_package_output_attached_to_terminal(
     assert result.returncode == 0, result.stdout + result.stderr
 
 
-
-
-
-
 @pytest.mark.parametrize(
     "fail_step",
     ("fcc-launcher-persist-once", "fcc-launcher-persist-once-5"),
