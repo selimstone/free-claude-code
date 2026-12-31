@@ -25,4 +25,4 @@ jobs:
 
       - name: Run targeted Windows installer fallback tests
         shell: pwsh
-        run: uv run --locked pytest smoke/installers/test_installers.py -k "uv_tool_run_fallback" -v --tb=short
+        run: uv run --locked pytest smoke/installers/test_installers.py -k "uv_tool_run or launcher_persistence" -v -rs --tb=short
