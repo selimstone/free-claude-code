@@ -25,4 +25,6 @@ jobs:
 
       - name: Run targeted Windows installer fallback tests
         shell: pwsh
+        env:
+          FCC_LIVE_SMOKE: "1"
         run: uv run --locked pytest smoke/installers/test_installers.py -k "uv_tool_run or launcher_persistence" -v -rs --tb=short
