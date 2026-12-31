@@ -27,4 +27,4 @@ jobs:
         shell: pwsh
         env:
           FCC_LIVE_SMOKE: "1"
-        run: uv run --locked pytest smoke/installers/test_installers.py -k "uv_tool_dir or uv_tool_install or uv_launcher_persistence or native_stderr or retries_complete_windows_install or does_not_retry_unrelated_uv_tool_install_errors" -v -rs --tb=short
+        run: uv run --locked ruff format --check smoke/installers/test_installers.py; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; uv run --locked pytest smoke/installers/test_installers.py -k "uv_launcher_persistence or native_stderr or retries_windows_install or stops_after_repeated_launcher_persistence_failures or does_not_retry_unrelated_uv_tool_install_errors" -v -rs --tb=short
