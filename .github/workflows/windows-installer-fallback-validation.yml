@@ -1,0 +1,30 @@
+name: Windows installer fallback validation
+
+on:
+  push:
+    branches:
+      - ci/windows-aider-launcher-fallback
+
+permissions:
+  contents: read
+
+jobs:
+  windows-installer:
+    name: Windows PowerShell installer tests
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+
+      - name: Set up CI environment
+        uses: ./.github/actions/ci-environment
+        with:
+          runner-label: windows-latest
+
+      - name: Run targeted Windows installer fallback tests
+        shell: pwsh
+        env:
+          FCC_LIVE_SMOKE: "1"
+        run: uv run --locked ruff format --check smoke/installers/test_installers.py; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; uv run --locked ruff check smoke/installers/test_installers.py; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; uv run --locked pytest smoke/installers -v -rs --tb=short
