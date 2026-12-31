@@ -23,16 +23,6 @@
   <em>Independent open-source project. Not affiliated with or endorsed by Anthropic. Claude and Claude Code are trademarks of Anthropic.</em>
 </p>
 
-## Architecture
-
-<p align="center">
-  <img src="docs/architecture.svg" alt="Free Claude Code architecture diagram" width="100%" />
-</p>
-
-[View the architecture diagram](docs/architecture.svg).
-
-The overview connects the CLI, desktop and compatible harness entrypoints to the FastAPI layer, application runtime, provider adapters and local services.
-
 ## Features
 
 - Route any supported harness to models from any supported provider.
